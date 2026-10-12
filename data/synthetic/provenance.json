@@ -1,0 +1,28 @@
+{
+  "data_source": "synthetic",
+  "is_synthetic": true,
+  "archive_names": [
+    "synthetic_generated"
+  ],
+  "earliest_timestamp": "2026-07-01 00:00:00",
+  "latest_timestamp": "2026-07-07 23:00:00",
+  "total_consensus_hours": 167,
+  "missing_hours_count": 1,
+  "missing_hours": [
+    "synthetic-missing-hour"
+  ],
+  "missing_hour_handling": "omitted_from_absence_check; denominator_adjusted_to_existing_hours",
+  "random_seed": 42,
+  "config_dict": {
+    "num_relays": 200,
+    "num_hours": 168
+  },
+  "python_version": "3.13.14",
+  "package_versions": {
+    "stem": "1.8.2",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "created_at_utc": "2026-10-12T15:29:39.166854+00:00"
+}

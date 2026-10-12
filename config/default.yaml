@@ -1,0 +1,26 @@
+data:
+  source: "real"  # "real" or "synthetic"
+  months: ["2026-07", "2026-08"]
+  raw_dir: "data/raw"
+  extracted_dir: "data/extracted"
+  processed_dir: "data/processed"
+  synthetic_dir: "data/synthetic"
+
+experiment:
+  horizons: [6, 24]
+  alpha_values: [0, 1, 2, 4, 8, 16, 32]
+  random_seed: 42
+  train_fraction: 0.6
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+  hist_gradient_boosting:
+    max_iter: 200
+    max_depth: 6
+    learning_rate: 0.1
+
+output:
+  results_dir: "results"
+  figure_format: "png"
