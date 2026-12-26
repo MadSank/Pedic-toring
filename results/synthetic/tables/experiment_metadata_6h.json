@@ -1,0 +1,141 @@
+{
+  "dataset_identity": "synthetic",
+  "horizon": 6,
+  "random_seed": 42,
+  "train_fraction": 0.6,
+  "feature_columns": [
+    "session_length",
+    "time_since_first_seen",
+    "restart_count",
+    "availability_7d",
+    "bw",
+    "bw_delta_24h",
+    "bw_relative_delta_24h",
+    "flag_stable",
+    "flag_guard",
+    "flag_exit",
+    "flag_fast",
+    "flag_running",
+    "flag_valid"
+  ],
+  "model_hyperparameters": {
+    "hist_gradient_boosting": {
+      "max_iter": 200,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "random_seed": 42
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "max_iter": 1000,
+      "random_seed": 42,
+      "solver": "lbfgs",
+      "preprocessing": "SimpleImputer(median) + StandardScaler() on train only"
+    },
+    "stable_flag_baseline": {
+      "feature": "flag_stable",
+      "score": "p_hat = 1.0 - flag_stable",
+      "rule": "unstable=1.0, stable=0.0"
+    },
+    "session_length_baseline": {
+      "feature": "session_length",
+      "score": "p_hat = 1.0 / (1.0 + session_length)",
+      "rule": "shorter session -> higher departure risk"
+    },
+    "uptime_7d_baseline": {
+      "feature": "availability_7d",
+      "score": "p_hat = 1.0 - availability_7d",
+      "rule": "lower 7-day uptime -> higher departure risk"
+    }
+  },
+  "split_boundaries": {
+    "horizon": 6,
+    "train_fraction": 0.6,
+    "t_train_start": "2026-07-01 00:00:00",
+    "t_train_end": "2026-07-05 00:00:00",
+    "gap_hours": 6,
+    "t_gap_start": "2026-07-05 00:00:00",
+    "t_gap_end": "2026-07-05 06:00:00",
+    "t_test_start": "2026-07-05 07:00:00",
+    "t_test_end": "2026-07-07 17:00:00",
+    "n_train_timestamps": 96,
+    "n_gap_timestamps": 6,
+    "n_test_timestamps": 59,
+    "n_censored_timestamps": 6,
+    "n_train_samples": 14850,
+    "n_gap_samples": 925,
+    "n_test_samples": 9153,
+    "n_censored_samples": 941,
+    "train_pos_labels": 4599,
+    "train_neg_labels": 10251,
+    "train_prevalence": 0.3097,
+    "test_pos_labels": 2907,
+    "test_neg_labels": 6246,
+    "test_prevalence": 0.3176
+  },
+  "evaluation_metrics": {
+    "hist_gradient_boosting": {
+      "pr_auc": 0.695,
+      "roc_auc": 0.8096,
+      "brier_score": 0.16908,
+      "departure_prevalence": 0.3176
+    },
+    "logistic_regression": {
+      "pr_auc": 0.7172,
+      "roc_auc": 0.8075,
+      "brier_score": 0.14618,
+      "departure_prevalence": 0.3176
+    },
+    "stable_flag_baseline": {
+      "pr_auc": 0.4185,
+      "roc_auc": 0.6681,
+      "brier_score": 0.38982,
+      "departure_prevalence": 0.3176
+    },
+    "session_length_baseline": {
+      "pr_auc": 0.5548,
+      "roc_auc": 0.7472,
+      "brier_score": 0.22135,
+      "departure_prevalence": 0.3176
+    },
+    "uptime_7d_baseline": {
+      "pr_auc": 0.7172,
+      "roc_auc": 0.8086,
+      "brier_score": 0.18353,
+      "departure_prevalence": 0.3176
+    }
+  },
+  "decile_monotonicity": {
+    "hist_gradient_boosting": {
+      "is_monotonic_increasing": false,
+      "spearman_correlation": 0.9636,
+      "d10_d1_prevalence_ratio": 8.0128,
+      "prevalence_spread": 0.7118
+    },
+    "logistic_regression": {
+      "is_monotonic_increasing": false,
+      "spearman_correlation": 0.6364,
+      "d10_d1_prevalence_ratio": 5.8938,
+      "prevalence_spread": 0.7052
+    },
+    "stable_flag_baseline": {
+      "is_monotonic_increasing": false,
+      "spearman_correlation": 0.7939,
+      "d10_d1_prevalence_ratio": 3.2326,
+      "prevalence_spread": 0.334
+    },
+    "session_length_baseline": {
+      "is_monotonic_increasing": true,
+      "spearman_correlation": 1.0,
+      "d10_d1_prevalence_ratio": 6.354,
+      "prevalence_spread": 0.5611
+    },
+    "uptime_7d_baseline": {
+      "is_monotonic_increasing": false,
+      "spearman_correlation": 0.7697,
+      "d10_d1_prevalence_ratio": 5.59,
+      "prevalence_spread": 0.7064
+    }
+  },
+  "execution_timestamp_utc": "2026-10-12T17:34:05.621910+00:00"
+}

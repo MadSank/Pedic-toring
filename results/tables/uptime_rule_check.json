@@ -1,0 +1,52 @@
+{
+  "6h": {
+    "power_chosen_on_training_period": 32,
+    "failure": {
+      "uptime_rule": 0.037641795570698466,
+      "stable_flag": 0.037651744463373084,
+      "best_risk_weighting": 0.03905290289608177,
+      "best_risk_alpha": 16.0
+    },
+    "entropy_bits": {
+      "uptime_rule": 12.266230153321976,
+      "stable_flag": 12.211012947189099
+    },
+    "uptime_rule_minus_stable_flag_95": [
+      -0.0005832167335621976,
+      0.0005713069003285872
+    ],
+    "uptime_rule_minus_risk_weighting_95": [
+      -0.0017950445999156826,
+      -0.001023439992990339
+    ],
+    "stable_flag_minus_risk_weighting_95": [
+      -0.0018652883661929294,
+      -0.0009909606060606072
+    ]
+  },
+  "24h": {
+    "power_chosen_on_training_period": 32,
+    "failure": {
+      "uptime_rule": 0.13754439145907474,
+      "stable_flag": 0.13783270284697507,
+      "best_risk_weighting": 0.14108685053380782,
+      "best_risk_alpha": 8.0
+    },
+    "entropy_bits": {
+      "uptime_rule": 12.266469750889678,
+      "stable_flag": 12.210853380782918
+    },
+    "uptime_rule_minus_stable_flag_95": [
+      -0.0024143724908759125,
+      0.0017999615419708017
+    ],
+    "uptime_rule_minus_risk_weighting_95": [
+      -0.005382429603102191,
+      -0.0017567805951566305
+    ],
+    "stable_flag_minus_risk_weighting_95": [
+      -0.004229314056939502,
+      -0.002306469263882712
+    ]
+  }
+}

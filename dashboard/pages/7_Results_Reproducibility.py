@@ -63,8 +63,8 @@ st.divider()
 # 3. Paper Reference Comparison
 st.markdown("### 3. Comparison with Paper Published Reference Targets")
 st.caption(
-    "Paper reference metrics from published IEEE tables. "
-    "Note: Results on synthetic demonstration data are for pipeline validation and differ from real archive measurements."
+    "The numbers printed in the paper. This code does not reproduce them on the same two months of data: "
+    "see the README. Results on synthetic data only show that the code works."
 )
 
 ref_rq1 = PAPER_REFERENCE_METRICS["rq1"].get(horizon, {})
@@ -91,8 +91,9 @@ st.code("""
 # 1. Activate Virtual Environment
 .venv\\Scripts\\activate
 
-# 2. Run Complete Experiment Pipeline (Training, Evaluation, Circuit Simulation)
-python scripts/run_experiments.py --horizons 6 24
+# 2. Download the Tor archives (about 55 MB) and run the whole study on them
+python scripts/download_data.py
+python scripts/run_real_data.py --overwrite
 
 # 3. Launch Research Dashboard
 streamlit run dashboard/app.py

@@ -72,8 +72,9 @@ def chronological_train_test_split(
     if label_col not in df.columns:
         raise ValueError(f"Label column {label_col} not found in DataFrame.")
 
-    work_df = df.copy()
-    work_df["consensus_hour"] = pd.to_datetime(work_df["consensus_hour"])
+    # Work with row masks: copying the whole table several times needs far more memory than the data.
+    work_df = df
+    hours = pd.to_datetime(work_df["consensus_hour"])
 
     # Separate censored rows at the boundary of the dataset
     if censored_col in work_df.columns:
@@ -81,14 +82,13 @@ def chronological_train_test_split(
     else:
         is_censored = work_df[label_col].isna()
 
-    censored_df = work_df[is_censored]
-    eligible_df = work_df[~is_censored]
+    eligible = ~is_censored
 
-    if eligible_df.empty:
+    if not eligible.any():
         raise ValueError("No eligible (non-censored) observations available to split.")
 
     # Distinct timestamps in eligible data sorted
-    eligible_timestamps = sorted(eligible_df["consensus_hour"].unique())
+    eligible_timestamps = sorted(hours[eligible].unique())
     n_eligible_ts = len(eligible_timestamps)
 
     if n_eligible_ts < 2:
@@ -127,9 +127,11 @@ def chronological_train_test_split(
     t_test_end = max(test_timestamps)
 
     # Filter DataFrames
-    train_df = eligible_df[eligible_df["consensus_hour"].isin(train_timestamps)].copy()
-    gap_df = eligible_df[eligible_df["consensus_hour"].isin(gap_timestamps)].copy()
-    test_df = eligible_df[eligible_df["consensus_hour"].isin(test_timestamps)].copy()
+    train_df = work_df[eligible & (hours <= t_train_end)].copy()
+    n_gap_samples = int((eligible & (hours > t_gap_start) & (hours <= t_gap_end)).sum())
+    test_df = work_df[eligible & (hours > t_gap_end)].copy()
+    for part in (train_df, test_df):
+        part["consensus_hour"] = pd.to_datetime(part["consensus_hour"])
 
     # Calculate class balances
     y_train = train_df[label_col].values
@@ -142,7 +144,7 @@ def chronological_train_test_split(
     test_neg = int(np.sum(y_test == 0.0))
     test_prev = float(test_pos / len(y_test)) if len(y_test) > 0 else 0.0
 
-    censored_timestamps_count = int(censored_df["consensus_hour"].nunique())
+    censored_timestamps_count = int(hours[is_censored].nunique())
 
     metadata = SplitMetadata(
         horizon=horizon,
@@ -159,9 +161,9 @@ def chronological_train_test_split(
         n_test_timestamps=len(test_timestamps),
         n_censored_timestamps=censored_timestamps_count,
         n_train_samples=len(train_df),
-        n_gap_samples=len(gap_df),
+        n_gap_samples=n_gap_samples,
         n_test_samples=len(test_df),
-        n_censored_samples=len(censored_df),
+        n_censored_samples=int(is_censored.sum()),
         train_pos_labels=train_pos,
         train_neg_labels=train_neg,
         train_prevalence=round(train_prev, 4),

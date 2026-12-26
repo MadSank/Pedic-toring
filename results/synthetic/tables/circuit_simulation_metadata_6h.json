@@ -1,0 +1,33 @@
+{
+  "dataset_identity": "synthetic",
+  "horizon": 6,
+  "random_seed": 42,
+  "num_test_hours_evaluated": 59,
+  "alpha_values": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "supported_policies": [
+    "bandwidth",
+    "stable_only",
+    "uptime_7d",
+    "risk_weighted",
+    "risk_stable"
+  ],
+  "assumptions": [
+    "3-hop circuit architecture (Guard -> Middle -> Exit).",
+    "Each hop position is drawn independently with replacement from published relays in snapshot t.",
+    "Guard is redrawn each simulated hour (non-persistent guard model).",
+    "Consensus bandwidth is used directly for all positions without position weight multipliers.",
+    "Relay family and /16 subnet co-location constraints are omitted (abstract model).",
+    "Circuit failure occurs if any selected relay departs from at least one published consensus in (t, t + H]."
+  ],
+  "baseline_bandwidth_failure_rate": 0.420127,
+  "baseline_bandwidth_entropy": 6.5014,
+  "execution_timestamp_utc": "2026-10-12T17:34:05.936017+00:00"
+}

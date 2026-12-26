@@ -1,0 +1,6 @@
+model,horizon,dataset,pr_auc,roc_auc,brier_score,departure_prevalence
+hist_gradient_boosting,6,synthetic,0.695,0.8096,0.16908,0.3176
+logistic_regression,6,synthetic,0.7172,0.8075,0.14618,0.3176
+stable_flag_baseline,6,synthetic,0.4185,0.6681,0.38982,0.3176
+session_length_baseline,6,synthetic,0.5548,0.7472,0.22135,0.3176
+uptime_7d_baseline,6,synthetic,0.7172,0.8086,0.18353,0.3176

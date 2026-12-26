@@ -1,0 +1,34 @@
+{
+  "6h": {
+    "hist_gradient_boosting": {
+      "pr_auc_inside_training_period": {
+        "all_features": 0.2542,
+        "without_window_age": 0.2328
+      },
+      "chosen": "all_features"
+    },
+    "logistic_regression": {
+      "pr_auc_inside_training_period": {
+        "all_features": 0.1965,
+        "without_window_age": 0.0961
+      },
+      "chosen": "all_features"
+    }
+  },
+  "24h": {
+    "hist_gradient_boosting": {
+      "pr_auc_inside_training_period": {
+        "all_features": 0.2805,
+        "without_window_age": 0.2558
+      },
+      "chosen": "all_features"
+    },
+    "logistic_regression": {
+      "pr_auc_inside_training_period": {
+        "all_features": 0.2255,
+        "without_window_age": 0.1673
+      },
+      "chosen": "all_features"
+    }
+  }
+}

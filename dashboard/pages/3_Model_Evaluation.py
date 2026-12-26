@@ -70,10 +70,7 @@ st.divider()
 # 3. Discrimination vs Calibration Callout
 st.markdown("### 3. Discrimination vs. Probability Calibration")
 st.markdown(r"""
-> [!NOTE]
-> **Key Methodological Finding from the Research Paper:**
-> 
-> - **Ranking Discrimination (PR-AUC / ROC-AUC):** Simple heuristics like 7-day rolling uptime achieve high ROC-AUC ($~0.81$ on 6h), meaning they rank stable relays ahead of volatile relays reasonably well.
-> - **Probability Calibration (Brier Score):** However, baseline heuristics produce **uncalibrated probabilities**. For example, the `StableFlagBaseline` predicts absolute certainty ($0.0$ or $1.0$). On the 24-hour horizon, 40.13% of Stable relays departed, causing the Stable-flag baseline to suffer a higher (worse) Brier score ($0.32369$) than predicting the constant base rate ($0.24006$).
-> - **Machine learning models (HistGradientBoosting & Logistic Regression)** achieve both superior ranking discrimination **and** calibrated probabilities, making them suitable for weighting path selection via $(1 - \hat{p}_i)^\alpha$.
+> - **Ranking (PR-AUC, ROC-AUC):** does the method put relays that leave above relays that stay? A simple rule can do well here.
+> - **Calibration (Brier score):** when it says 10%, do 10% leave? The rules only give a score, not a probability. The Stable flag says exactly 0 or 1, so every miss costs the most it can.
+> - **Weighting relays by $(1 - \hat{p}_i)^\alpha$ uses the number itself**, so calibration matters there and not only the ranking.
 """)

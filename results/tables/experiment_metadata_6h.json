@@ -1,5 +1,5 @@
 {
-  "dataset_identity": "synthetic",
+  "dataset_identity": "real_tor_collector",
   "horizon": 6,
   "random_seed": 42,
   "train_fraction": 0.6,
@@ -52,90 +52,90 @@
     "horizon": 6,
     "train_fraction": 0.6,
     "t_train_start": "2026-07-01 00:00:00",
-    "t_train_end": "2026-07-05 00:00:00",
+    "t_train_end": "2026-08-07 00:00:00",
     "gap_hours": 6,
-    "t_gap_start": "2026-07-05 00:00:00",
-    "t_gap_end": "2026-07-05 06:00:00",
-    "t_test_start": "2026-07-05 07:00:00",
-    "t_test_end": "2026-07-07 17:00:00",
-    "n_train_timestamps": 96,
+    "t_gap_start": "2026-08-07 00:00:00",
+    "t_gap_end": "2026-08-07 06:00:00",
+    "t_test_start": "2026-08-07 07:00:00",
+    "t_test_end": "2026-08-31 17:00:00",
+    "n_train_timestamps": 888,
     "n_gap_timestamps": 6,
-    "n_test_timestamps": 59,
+    "n_test_timestamps": 587,
     "n_censored_timestamps": 6,
-    "n_train_samples": 14850,
-    "n_gap_samples": 925,
-    "n_test_samples": 9153,
-    "n_censored_samples": 941,
-    "train_pos_labels": 4599,
-    "train_neg_labels": 10251,
-    "train_prevalence": 0.3097,
-    "test_pos_labels": 2907,
-    "test_neg_labels": 6246,
-    "test_prevalence": 0.3176
+    "n_train_samples": 8796942,
+    "n_gap_samples": 61350,
+    "n_test_samples": 5940838,
+    "n_censored_samples": 60222,
+    "train_pos_labels": 264554,
+    "train_neg_labels": 8532388,
+    "train_prevalence": 0.0301,
+    "test_pos_labels": 143694,
+    "test_neg_labels": 5797144,
+    "test_prevalence": 0.0242
   },
   "evaluation_metrics": {
     "hist_gradient_boosting": {
-      "pr_auc": 0.695,
-      "roc_auc": 0.8096,
-      "brier_score": 0.16908,
-      "departure_prevalence": 0.3176
+      "pr_auc": 0.2901,
+      "roc_auc": 0.7018,
+      "brier_score": 0.01955,
+      "departure_prevalence": 0.0242
     },
     "logistic_regression": {
-      "pr_auc": 0.7172,
-      "roc_auc": 0.8075,
-      "brier_score": 0.14618,
-      "departure_prevalence": 0.3176
+      "pr_auc": 0.3075,
+      "roc_auc": 0.7638,
+      "brier_score": 0.0194,
+      "departure_prevalence": 0.0242
     },
     "stable_flag_baseline": {
-      "pr_auc": 0.4185,
-      "roc_auc": 0.6681,
-      "brier_score": 0.38982,
-      "departure_prevalence": 0.3176
+      "pr_auc": 0.0594,
+      "roc_auc": 0.6903,
+      "brier_score": 0.12728,
+      "departure_prevalence": 0.0242
     },
     "session_length_baseline": {
-      "pr_auc": 0.5548,
-      "roc_auc": 0.7472,
-      "brier_score": 0.22135,
-      "departure_prevalence": 0.3176
+      "pr_auc": 0.1994,
+      "roc_auc": 0.7605,
+      "brier_score": 0.021,
+      "departure_prevalence": 0.0242
     },
     "uptime_7d_baseline": {
-      "pr_auc": 0.7172,
-      "roc_auc": 0.8086,
-      "brier_score": 0.18353,
-      "departure_prevalence": 0.3176
+      "pr_auc": 0.0885,
+      "roc_auc": 0.7247,
+      "brier_score": 0.03161,
+      "departure_prevalence": 0.0242
     }
   },
   "decile_monotonicity": {
     "hist_gradient_boosting": {
       "is_monotonic_increasing": false,
-      "spearman_correlation": 0.9636,
-      "d10_d1_prevalence_ratio": 8.0128,
-      "prevalence_spread": 0.7118
+      "spearman_correlation": 0.2006,
+      "d10_d1_prevalence_ratio": 6.7006,
+      "prevalence_spread": 0.0952
     },
     "logistic_regression": {
       "is_monotonic_increasing": false,
-      "spearman_correlation": 0.6364,
-      "d10_d1_prevalence_ratio": 5.8938,
-      "prevalence_spread": 0.7052
+      "spearman_correlation": 0.8424,
+      "d10_d1_prevalence_ratio": 85.5714,
+      "prevalence_spread": 0.1184
     },
     "stable_flag_baseline": {
       "is_monotonic_increasing": false,
-      "spearman_correlation": 0.7939,
-      "d10_d1_prevalence_ratio": 3.2326,
-      "prevalence_spread": 0.334
+      "spearman_correlation": 0.1394,
+      "d10_d1_prevalence_ratio": 5.492,
+      "prevalence_spread": 0.084
     },
     "session_length_baseline": {
-      "is_monotonic_increasing": true,
-      "spearman_correlation": 1.0,
-      "d10_d1_prevalence_ratio": 6.354,
-      "prevalence_spread": 0.5611
+      "is_monotonic_increasing": false,
+      "spearman_correlation": 0.8303,
+      "d10_d1_prevalence_ratio": 58.55,
+      "prevalence_spread": 0.1151
     },
     "uptime_7d_baseline": {
       "is_monotonic_increasing": false,
-      "spearman_correlation": 0.7697,
-      "d10_d1_prevalence_ratio": 5.59,
-      "prevalence_spread": 0.7064
+      "spearman_correlation": 0.0912,
+      "d10_d1_prevalence_ratio": 6.8167,
+      "prevalence_spread": 0.1047
     }
   },
-  "execution_timestamp_utc": "2026-10-12T17:34:05.621910+00:00"
+  "execution_timestamp_utc": "2026-12-26T11:30:46.098245+00:00"
 }

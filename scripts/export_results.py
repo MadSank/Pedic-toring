@@ -33,7 +33,7 @@ def export_latex_table(df: pd.DataFrame, out_path: Path, caption: str, label: st
     logger.info(f"Exported LaTeX table to {out_path}")
 
 
-def export_static_tradeoff_figure(sim_df: pd.DataFrame, horizon: int, out_path: Path):
+def export_static_tradeoff_figure(sim_df: pd.DataFrame, horizon: int, out_path: Path, uptime_df: pd.DataFrame = None):
     df = sim_df[sim_df["horizon"] == horizon].copy()
     if df.empty:
         return
@@ -78,6 +78,15 @@ def export_static_tradeoff_figure(sim_df: pd.DataFrame, horizon: int, out_path: 
                         xytext=(5, 4),
                         fontsize=8,
                     )
+
+    if uptime_df is not None:
+        # 7-day uptime raised to a power: the same idea with no model.
+        base = df.loc[df["policy"] == "bandwidth", "entropy_bits"].iloc[0]
+        loss, failure = base - uptime_df["entropy_bits"], uptime_df["circuit_failure_rate"] * 100.0
+        plt.plot(loss, failure, color="#457b9d", marker="s", markersize=5, label="Uptime to a power (no model)", zorder=3)
+        for x, y, k in zip(loss, failure, uptime_df["power"]):
+            if k in (8, 32, 128):
+                plt.annotate(f"k={k}", (x, y), textcoords="offset points", xytext=(5, -10), fontsize=8)
 
     plt.title(f"Reliability vs. Anonymity Trade-off Frontier (H={horizon}h)", fontsize=12, fontweight="bold")
     plt.xlabel("Entropy Loss ΔH = H_bw - H_policy (bits)", fontsize=10)
@@ -129,7 +138,9 @@ def main():
             )
             # Static figure
             fig_path = export_dir / f"figure_tradeoff_{H}h.png"
-            export_static_tradeoff_figure(s_df, horizon=H, out_path=fig_path)
+            uptime_file = tables_dir / f"uptime_power_frontier_{H}h.csv"
+            uptime_df = pd.read_csv(uptime_file) if uptime_file.exists() else None
+            export_static_tradeoff_figure(s_df, horizon=H, out_path=fig_path, uptime_df=uptime_df)
 
     logger.info(f"All publication exports completed successfully in {export_dir.resolve()}.")
 

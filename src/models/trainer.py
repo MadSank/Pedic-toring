@@ -98,11 +98,12 @@ def train_and_evaluate_horizon(
         train_fraction=train_fraction,
     )
 
-    X_train = train_df[FEATURE_COLUMNS].copy()
+    X_train = train_df[FEATURE_COLUMNS]
     y_train = train_df[f"label_{horizon}h"].values.astype(float)
 
-    X_test = test_df[FEATURE_COLUMNS].copy()
+    X_test = test_df[FEATURE_COLUMNS]
     y_test = test_df[f"label_{horizon}h"].values.astype(float)
+    del train_df, test_df
 
     logger.info(
         f"H={horizon}h ({dataset_identity}): Train samples={len(X_train):,}, Test samples={len(X_test):,}, "

@@ -36,7 +36,7 @@ class HistGradientBoostingModel:
         
         # Check for columns that are 100% NaN in the training set
         self.all_nan_cols_ = [col for col in self.feature_names_ if X[col].isna().all()]
-        X_work = X.copy()
+        X_work = X.copy() if self.all_nan_cols_ else X
         for col in self.all_nan_cols_:
             X_work[col] = 0.0
 
@@ -56,7 +56,7 @@ class HistGradientBoostingModel:
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
         if self.model is None:
             raise RuntimeError("Model must be fitted before predict_proba is called.")
-        X_work = X.copy()
+        X_work = X.copy() if self.all_nan_cols_ else X
         for col in self.all_nan_cols_:
             X_work[col] = 0.0
         probs = self.model.predict_proba(X_work)

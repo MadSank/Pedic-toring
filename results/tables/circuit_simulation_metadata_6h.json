@@ -1,8 +1,8 @@
 {
-  "dataset_identity": "synthetic",
+  "dataset_identity": "real_tor_collector",
   "horizon": 6,
   "random_seed": 42,
-  "num_test_hours_evaluated": 59,
+  "num_test_hours_evaluated": 587,
   "alpha_values": [
     0,
     1,
@@ -27,7 +27,7 @@
     "Relay family and /16 subnet co-location constraints are omitted (abstract model).",
     "Circuit failure occurs if any selected relay departs from at least one published consensus in (t, t + H]."
   ],
-  "baseline_bandwidth_failure_rate": 0.420127,
-  "baseline_bandwidth_entropy": 6.5014,
-  "execution_timestamp_utc": "2026-10-12T17:34:05.936017+00:00"
+  "baseline_bandwidth_failure_rate": 0.05159,
+  "baseline_bandwidth_entropy": 12.3395,
+  "execution_timestamp_utc": "2026-12-26T11:30:58.853240+00:00"
 }

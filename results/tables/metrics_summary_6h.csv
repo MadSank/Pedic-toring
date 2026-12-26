@@ -1,6 +1,6 @@
 model,horizon,dataset,pr_auc,roc_auc,brier_score,departure_prevalence
-hist_gradient_boosting,6,synthetic,0.695,0.8096,0.16908,0.3176
-logistic_regression,6,synthetic,0.7172,0.8075,0.14618,0.3176
-stable_flag_baseline,6,synthetic,0.4185,0.6681,0.38982,0.3176
-session_length_baseline,6,synthetic,0.5548,0.7472,0.22135,0.3176
-uptime_7d_baseline,6,synthetic,0.7172,0.8086,0.18353,0.3176
+hist_gradient_boosting,6,real_tor_collector,0.2901,0.7018,0.01955,0.0242
+logistic_regression,6,real_tor_collector,0.3075,0.7638,0.0194,0.0242
+stable_flag_baseline,6,real_tor_collector,0.0594,0.6903,0.12728,0.0242
+session_length_baseline,6,real_tor_collector,0.1994,0.7605,0.021,0.0242
+uptime_7d_baseline,6,real_tor_collector,0.0885,0.7247,0.03161,0.0242
